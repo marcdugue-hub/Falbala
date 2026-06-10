@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spécification — Falbala · Le sens de mes journées</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--creme); }
+    body { font-family: var(--sans); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--charbon); margin: 0; padding: 0; }
+
+    /* Layout */
+    .page { max-width: 860px; margin: 0 auto; padding: 60px 48px 120px; }
+    @media print { .page { padding: 40px 40px 80px; } }
+
+    /* Cover */
+    .cover { border-bottom: 1px solid var(--border); padding-bottom: 48px; margin-bottom: 56px; }
+    .cover-label { font-family: var(--mono); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gris-chaud); margin-bottom: 14px; }
+    .cover-title { font-family: var(--serif-display); font-weight: 300; font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.05; margin: 0 0 16px; }
+    .cover-meta { display: flex; gap: 28px; flex-wrap: wrap; font-family: var(--mono); font-size: .8rem; color: var(--gris-chaud); margin-top: 20px; }
+    .cover-meta span { display: flex; align-items: center; gap: 6px; }
+
+    /* Sections */
+    .section { margin-bottom: 56px; }
+    .section-number { font-family: var(--mono); font-size: .72rem; color: var(--gris-chaud); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
+    .section-title { font-family: var(--serif-display); font-size: 2rem; font-weight: 300; line-height: 1.1; margin: 0 0 28px; padding-bottom: 14px; border-bottom: 2px solid var(--charbon); }
+
+    /* Subsections */
+    h3 { font-family: var(--serif-display); font-size: 1.35rem; font-weight: 400; margin: 36px 0 12px; color: var(--charbon); }
+    h4 { font-family: var(--sans); font-size: .95rem; font-weight: 600; margin: 24px 0 8px; color: var(--charbon); letter-spacing: .01em; text-transform: uppercase; font-size: .78rem; }
+
+    /* Body text */
+    p { margin: 0 0 14px; max-width: 72ch; text-wrap: pretty; }
+
+    /* Spec blocks */
+    .spec-block { background: white; border: 1px solid var(--border); border-radius: var(--r-md); margin-bottom: 18px; overflow: hidden; }
+    .spec-block-head { padding: 14px 20px; background: rgba(40,32,28,.03); border-bottom: 1px solid var(--border); display: flex; align-items: baseline; gap: 14px; }
+    .spec-block-name { font-family: var(--mono); font-size: .8rem; font-weight: 500; color: var(--charbon); }
+    .spec-block-type { font-family: var(--mono); font-size: .72rem; color: var(--gris-chaud); }
+    .spec-block-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+
+    /* Spec rows */
+    .spec-row { display: grid; grid-template-columns: 140px 1fr; gap: 12px; align-items: baseline; font-size: .91rem; }
+    .spec-key { font-family: var(--mono); font-size: .76rem; color: var(--gris-chaud); padding-top: 2px; }
+    .spec-val { color: var(--charbon); line-height: 1.55; }
+    .spec-val code { font-family: var(--mono); font-size: .82em; background: var(--lin); padding: .1em .35em; border-radius: 4px; }
+    .spec-val em { font-style: italic; color: var(--gris-chaud); }
+
+    /* Colour swatches */
+    .palette { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .swatch { width: 56px; }
+    .swatch-dot { width: 56px; height: 32px; border-radius: 8px; border: 1px solid rgba(40,32,28,.12); }
+    .swatch-name { font-family: var(--mono); font-size: .65rem; color: var(--gris-chaud); margin-top: 5px; word-break: break-all; }
+
+    /* State pills */
+    .states { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+    .state { font-family: var(--mono); font-size: .72rem; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--gris-chaud); background: white; }
+
+    /* Callout / note */
+    .callout { background: rgba(74,173,204,.08); border-left: 3px solid var(--ciel-profond); border-radius: 0 var(--r-sm) var(--r-sm) 0; padding: 12px 16px; margin: 14px 0; font-size: .91rem; color: var(--charbon); max-width: 72ch; }
+    .callout strong { color: var(--ciel-profond); }
+
+    /* Rule */
+    hr { border: 0; height: 1px; background: var(--border); margin: 40px 0; }
+
+    /* TOC */
+    .toc { background: white; border: 1px solid var(--border); border-radius: var(--r-md); padding: 22px 26px; margin-bottom: 48px; }
+    .toc-title { font-family: var(--mono); font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gris-chaud); margin-bottom: 14px; }
+    .toc ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+    .toc li { font-size: .92rem; }
+    .toc a { color: var(--charbon); text-decoration: none; }
+    .toc a:hover { color: var(--orange-vif); text-decoration: underline; }
+
+    /* Print tweaks */
+    @media print {
+      .spec-block { page-break-inside: avoid; }
+      h3 { page-break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ═══ COVER ═══ -->
+  <div class="cover">
+    <div class="cover-label">Le sens de mes journées · Documentation fonctionnelle</div>
+    <h1 class="cover-title">Falbala<br><span style="font-style:italic; color:var(--gris-chaud)">Spécification de l'interface</span></h1>
+    <p style="max-width:54ch; font-size:1.05rem; color:var(--gris-chaud)">Référence exhaustive du comportement de chaque élément — de l'architecture générale aux micros-états de chaque bouton. Source de vérité pour le développement et les itérations de design.</p>
+    <div class="cover-meta">
+      <span>Version 1.0</span>
+      <span>Juin 2026</span>
+      <span>Prototype HTML · agent-*.jsx</span>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <div class="toc">
+    <div class="toc-title">Table des matières</div>
+    <ol>
+      <li><a href="#s1">Principes généraux — Design System</a></li>
+      <li><a href="#s2">Architecture globale</a></li>
+      <li><a href="#s3">Rail de navigation</a></li>
+      <li><a href="#s4">Menu compte</a></li>
+      <li><a href="#s5">Tableau de bord (Aujourd'hui)</a></li>
+      <li><a href="#s6">Calendrier / Agenda</a></li>
+      <li><a href="#s7">Tâches</a></li>
+      <li><a href="#s8">Habitudes</a></li>
+      <li><a href="#s9">Journal de bord</a></li>
+      <li><a href="#s10">Tas de documents</a></li>
+      <li><a href="#s11">Routines</a></li>
+      <li><a href="#s12">Panneau Falbala (copilote)</a></li>
+      <li><a href="#s13">Réglages</a></li>
+      <li><a href="#s14">À propos</a></li>
+      <li><a href="#s15">Tweaks / Personnalisation</a></li>
+    </ol>
+  </div>
+
+
+  <!-- ═══ 1. PRINCIPES GÉNÉRAUX ═══ -->
+  <div class="section" id="s1">
+    <div class="section-number">01</div>
+    <h2 class="section-title">Principes généraux — Design System</h2>
+
+    <h3>Identité visuelle</h3>
+    <p>L'application suit intégralement le système visuel <em>Le sens de l'iA</em> de Marc Dugué. Le registre est artisanal, éditorial et humain — ni SaaS-dense, ni tech-dystopique. Pas de dégradés bleu-violet, pas de glass-morphisme.</p>
+
+    <h3>Palette</h3>
+    <div class="palette">
+      <div class="swatch"><div class="swatch-dot" style="background:#28201c"></div><div class="swatch-name">Charbon<br>#28201c</div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#E9722D"></div><div class="swatch-name">Orange vif<br>#E9722D</div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#4aadcc"></div><div class="swatch-name">Ciel profond<br>#4aadcc</div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#f7ede1"></div><div class="swatch-name">Crème<br>#f7ede1</div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#ede5d6"></div><div class="swatch-name">Lin<br>#ede5d6</div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#7a6e65"></div><div class="swatch-name">Gris chaud<br>#7a6e65</div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#84D0E4"></div><div class="swatch-name">Bleu ciel*<br>#84D0E4</div></div>
+      <div class="swatch"><div class="swatch-dot" style="background:#CDD0AB"></div><div class="swatch-name">Sauge<br>#CDD0AB</div></div>
+    </div>
+    <p style="font-size:.88rem; color:var(--gris-chaud)">* <code>#84D0E4</code> (bleu ciel) : uniquement sur fond sombre (≥ 36 px) ou en élément graphique — jamais en texte sur fond clair.</p>
+
+    <h3>Couleurs de fond applicatif</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">--bg</span><span class="spec-val">Crème <code>#f7ede1</code> — fond de la zone principale</span></div>
+        <div class="spec-row"><span class="spec-key">--bg-alt</span><span class="spec-val">Lin <code>#ede5d6</code> — rail, panneau agent, réglages</span></div>
+        <div class="spec-row"><span class="spec-key">--bg-card</span><span class="spec-val">Blanc <code>#ffffff</code> — cartes, inputs, bulles</span></div>
+        <div class="spec-row"><span class="spec-key">--border</span><span class="spec-val"><code>rgba(40,32,28,.12)</code> — séparateurs sur fond clair</span></div>
+        <div class="spec-row"><span class="spec-key">--border-dark</span><span class="spec-val"><code>rgba(247,237,225,.16)</code> — séparateurs sur fond charbon</span></div>
+      </div>
+    </div>
+
+    <h3>Typographie</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Titres</span><span class="spec-val"><strong>Cormorant Garamond</strong> · light 300 · italique pour l'emphase · min 20 px</span></div>
+        <div class="spec-row"><span class="spec-key">Corps / UI</span><span class="spec-val"><strong>DM Sans</strong> · 300 / 400 / 500 · boutons, nav, méta</span></div>
+        <div class="spec-row"><span class="spec-key">Codes / labels</span><span class="spec-val"><strong>DM Mono</strong> · eyebrows en majuscules espacées, horodatages, chiffres monospaces</span></div>
+        <div class="spec-row"><span class="spec-key">Annotations</span><span class="spec-val"><strong>Caveat</strong> · uniquement pour les annotations de facilitation (ligne de temps présent, notes Falbala)</span></div>
+      </div>
+    </div>
+
+    <h3>Ombres</h3>
+    <p>Toujours teintées charbon (<code>rgba(40,32,28,…)</code>), jamais <code>rgba(0,0,0,…)</code>. Pas d'inner shadow, pas de neumorphisme.</p>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">--shadow-xs</span><span class="spec-val">Cartes au repos, léger</span></div>
+        <div class="spec-row"><span class="spec-key">--shadow-sm</span><span class="spec-val">Cartes avec légère élévation</span></div>
+        <div class="spec-row"><span class="spec-key">--shadow-md</span><span class="spec-val">Cartes survolées, modales, éléments glissés</span></div>
+        <div class="spec-row"><span class="spec-key">--shadow-lg</span><span class="spec-val">Popovers, menus, bouton flottant Falbala</span></div>
+      </div>
+    </div>
+
+    <h3>Rayons de coins</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">--r-xs (4 px)</span><span class="spec-val">Badges compacts, pastilles inline</span></div>
+        <div class="spec-row"><span class="spec-key">--r-sm (8 px)</span><span class="spec-val">Champs de formulaire, cartes de tâches, cellules tableau</span></div>
+        <div class="spec-row"><span class="spec-key">--r-md (14 px)</span><span class="spec-val">Cartes standard (agenda, tâches, habitudes, docs)</span></div>
+        <div class="spec-row"><span class="spec-key">--r-lg (22 px)</span><span class="spec-val">Avatars, panneau charcoal documents, cartes hero</span></div>
+        <div class="spec-row"><span class="spec-key">--r-pill (999 px)</span><span class="spec-val">Boutons CTA, chips, toggles</span></div>
+      </div>
+    </div>
+
+    <h3>Animations</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">--dur-fast (140 ms)</span><span class="spec-val">Hover, focus, changements de couleur</span></div>
+        <div class="spec-row"><span class="spec-key">--dur-med (260 ms)</span><span class="spec-val">Transitions de mise en page (largeur du rail)</span></div>
+        <div class="spec-row"><span class="spec-key">--dur-slow (520 ms)</span><span class="spec-val">Draw-on SVG, transitions de vue</span></div>
+        <div class="spec-row"><span class="spec-key">Ease standard</span><span class="spec-val"><code>cubic-bezier(.22,.61,.36,1)</code> — doux, naturel</span></div>
+        <div class="spec-row"><span class="spec-key">Réduction de mouvement</span><span class="spec-val">Toutes les animations sont désactivées via <code>prefers-reduced-motion</code></span></div>
+      </div>
+    </div>
+
+    <h3>Voix &amp; Ton</h3>
+    <p>Français de France. « Vous » professionnel et chaleureux. Registre posé, légèrement littéraire. Pas d'emoji dans l'UI. L'étoile <code>★</code> ponctue les eyebrows. Guillemets français « … ».</p>
+    <div class="callout"><strong>Vocabulaire à privilégier :</strong> sens, discernement, posture, cap, démarche, accompagnement. <strong>À éviter :</strong> disruption, révolution, scaler, optimiser, game-changer.</div>
+  </div>
+
+
+  <!-- ═══ 2. ARCHITECTURE GLOBALE ═══ -->
+  <div class="section" id="s2">
+    <div class="section-number">02</div>
+    <h2 class="section-title">Architecture globale</h2>
+
+    <h3>Disposition générale</h3>
+    <p>L'application occupe <code>100vh</code> avec <code>overflow: hidden</code>. La zone de défilement est uniquement la zone de contenu principale (<code>main</code>).</p>
+
+    <div class="spec-block">
+      <div class="spec-block-head"><span class="spec-block-name">Layout racine</span><span class="spec-block-type">flex-column</span></div>
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Structure</span><span class="spec-val">Barre haut optionnelle (topbar) + rangée centrale (nav gauche + main + panneau droit)</span></div>
+        <div class="spec-row"><span class="spec-key">Fond</span><span class="spec-val"><code>--bg</code> crème avec texture papier optionnelle (SVG grain)</span></div>
+        <div class="spec-row"><span class="spec-key">Max-width main</span><span class="spec-val">1 180 px centré · padding 30 px vertical, 34 px horizontal</span></div>
+      </div>
+    </div>
+
+    <h3>Modes de navigation (Tweak)</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Rail (défaut)</span><span class="spec-val">68 px de large · icônes seules · indicateur orange 3 px à gauche du bouton actif</span></div>
+        <div class="spec-row"><span class="spec-key">Volet (sidebar)</span><span class="spec-val">220 px · icône + label · transition largeur 260 ms</span></div>
+        <div class="spec-row"><span class="spec-key">Barre haute</span><span class="spec-val">62 px · logo + onglets texte + avatar droit</span></div>
+      </div>
+    </div>
+
+    <h3>Panneau Falbala (dock)</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Largeur</span><span class="spec-val">372 px · bordure gauche <code>--border</code></span></div>
+        <div class="spec-row"><span class="spec-key">Masqué</span><span class="spec-val">Bouton flottant bas-droit (charbon, 38 px mascotte + nom Falbala, shadow-lg)</span></div>
+        <div class="spec-row"><span class="spec-key">Persistance</span><span class="spec-val">État visible/masqué synchronisé avec le Tweak <em>Volet Falbala visible</em></span></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══ 3. RAIL DE NAVIGATION ═══ -->
+  <div class="section" id="s3">
+    <div class="section-number">03</div>
+    <h2 class="section-title">Rail de navigation</h2>
+
+    <h3>Structure verticale</h3>
+    <p>Trois zones de haut en bas : Brand → Liste principale → Groupe bas (Routines, Réglages, Compte).</p>
+
+    <h3>Brand / Logo</h3>
+    <div class="spec-block">
+      <div class="spec-block-head"><span class="spec-block-name">Brand</span><span class="spec-block-type">composant</span></div>
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Rail (68 px)</span><span class="spec-val">Mascotte PNG 36 px dans halo sauge (logo-rond)</span></div>
+        <div class="spec-row"><span class="spec-key">Volet (220 px)</span><span class="spec-val">Logo principal PNG, hauteur 34 px</span></div>
+        <div class="spec-row"><span class="spec-key">Interactif</span><span class="spec-val">Non — zone décorative uniquement</span></div>
+      </div>
+    </div>
+
+    <h3>NavItem — Bouton de navigation</h3>
+    <div class="spec-block">
+      <div class="spec-block-head"><span class="spec-block-name">NavItem</span><span class="spec-block-type">button</span></div>
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Contenu</span><span class="spec-val">Icône 20 px (stroke 1.7 px, currentColor) + label DM Sans 14 px (volet seulement)</span></div>
+        <div class="spec-row"><span class="spec-key">Default</span><span class="spec-val">Fond transparent · couleur charbon · poids 400</span></div>
+        <div class="spec-row"><span class="spec-key">Hover</span><span class="spec-val">Fond <code>rgba(40,32,28,.05)</code></span></div>
+        <div class="spec-row"><span class="spec-key">Actif</span><span class="spec-val">Fond <code>rgba(233,114,45,.13)</code> · couleur orange-vif · poids 500 · barre orange 3×18 px à gauche (rail seulement)</span></div>
+        <div class="spec-row"><span class="spec-key">Tooltip</span><span class="spec-val">Attribut <code>title</code> = label traduit (utile en mode rail)</span></div>
+        <div class="spec-row"><span class="spec-key">Border-radius</span><span class="spec-val">12 px</span></div>
+      </div>
+    </div>
+
+    <h4>Ordre de la liste principale (haut → bas)</h4>
+    <p>Aujourd'hui · Agenda · Tâches · Habitudes · Journal · Documents</p>
+
+    <h4>Groupe bas (séparé par un border-top)</h4>
+    <p>Routines · Réglages · Compte (AccountMenu)</p>
+
+    <h3>Réglages (NavItem)</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Comportement</span><span class="spec-val">onClick → setView("settings") · même style hover/actif que les items principaux</span></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══ 4. MENU COMPTE ═══ -->
+  <div class="section" id="s4">
+    <div class="section-number">04</div>
+    <h2 class="section-title">Menu compte (AccountMenu)</h2>
+
+    <h3>Déclencheur</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Forme (rail)</span><span class="spec-val">Avatar 30 px rond charbon · initiale Camille · bouton pleine largeur sans label</span></div>
+        <div class="spec-row"><span class="spec-key">Forme (volet)</span><span class="spec-val">Avatar 30 px + nom + icône chevU à droite</span></div>
+        <div class="spec-row"><span class="spec-key">Forme (barre haut)</span><span class="spec-val">Avatar 32 px compact, pas de label</span></div>
+        <div class="spec-row"><span class="spec-key">Click</span><span class="spec-val">Toggle ouverture popover. Fond <code>rgba(40,32,28,.06)</code> quand ouvert ou vue active</span></div>
+      </div>
+    </div>
+
+    <h3>Popover</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Position</span><span class="spec-val">Rail/volet : au-dessus (<code>bottom: calc(100%+8px)</code>, <code>left:0</code>). Barre haut : dessous, aligné à droite.</span></div>
+        <div class="spec-row"><span class="spec-key">Fond</span><span class="spec-val">bg-card · border · r-md · shadow-lg</span></div>
+        <div class="spec-row"><span class="spec-key">Header popover</span><span class="spec-val">Avatar 36 px + nom Camille (serif 17 px) + email camille@lesensdelia.fr (12 px muted)</span></div>
+        <div class="spec-row"><span class="spec-key">Overlay</span><span class="spec-val">Div fixe inset:0 z-index:40 cliquable → ferme le popover</span></div>
+        <div class="spec-row"><span class="spec-key">Items</span><span class="spec-val">MenuItem « À propos » → setView("about") · MenuItem « Réglages » → setView("settings")</span></div>
+      </div>
+    </div>
+
+    <h3>MenuItem</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Contenu</span><span class="spec-val">Icône 17 px (gris chaud) + label DM Sans 14 px (charbon)</span></div>
+        <div class="spec-row"><span class="spec-key">Hover</span><span class="spec-val">Fond <code>rgba(40,32,28,.06)</code>, border-radius 8 px</span></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══ 5. TABLEAU DE BORD ═══ -->
+  <div class="section" id="s5">
+    <div class="section-number">05</div>
+    <h2 class="section-title">Tableau de bord (Aujourd'hui)</h2>
+
+    <p>Vue principale de l'application. Disponible en 3 compositions sélectionnables via Tweak : <strong>Fil</strong> (timeline), <strong>Cartes</strong>, <strong>Édito</strong>.</p>
+
+    <h3>Greeting</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Eyebrow</span><span class="spec-val">Icône « today » 14 px orange + date longue (ex : Mercredi 10 juin) · mono uppercase</span></div>
+        <div class="spec-row"><span class="spec-key">Titre</span><span class="spec-val">Cormorant Garamond · formule contextuelle (Bonne matinée / Bel après-midi / Bonne soirée) + prénom en italique · clamp(2.4–3.4 rem) en mode édito</span></div>
+        <div class="spec-row"><span class="spec-key">Sous-titre</span><span class="spec-val">« Voici le cap pour aujourd'hui. » · DM Sans 16 px · fg-muted · max 56 ch</span></div>
+      </div>
+    </div>
+
+    <h3>NextUp — Maintenant / À suivre</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Forme</span><span class="spec-val">Deux tuiles flex (1fr chacune), gap 14 px</span></div>
+        <div class="spec-row"><span class="spec-key">Tuile « Maintenant »</span><span class="spec-val">Fond bleu ciel <code>rgba(74,173,204,.14)</code> · bordure <code>#4aadcc33</code> · eyebrow bleu avec point 7 px</span></div>
+        <div class="spec-row"><span class="spec-key">Tuile « À suivre »</span><span class="spec-val">Fond bg-card · border standard</span></div>
+        <div class="spec-row"><span class="spec-key">Contenu</span><span class="spec-val">Titre événement (Cormorant 21 px) + horaires et lieu · lieu Visio = lien cliquable avec icône caméra</span></div>
+        <div class="spec-row"><span class="spec-key">Lien Visio</span><span class="spec-val">Couleur <code>--link</code> · underline on hover · icône video 13 px · cursor pointer · preventDefault (prototype)</span></div>
+        <div class="spec-row"><span class="spec-key">Absent</span><span class="spec-val">Tiret « — » en Cormorant 20 px muted si aucun événement</span></div>
+      </div>
+    </div>
+
+    <h3>Agenda inline (Déroulé du jour)</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Structure</span><span class="spec-val">Timeline verticale : heure mono 12.5 px + point 10 px + fil 2 px border + contenu</span></div>
+        <div class="spec-row"><span class="spec-key">Point « maintenant »</span><span class="spec-val">Rempli bleu (#4aadcc) · halo 4 px bleu · vs point vide couleur de type pour les autres</span></div>
+        <div class="spec-row"><span class="spec-key">Événement passé</span><span class="spec-val">Opacité 0.5</span></div>
+        <div class="spec-row"><span class="spec-key">Pill « Maintenant »</span><span class="spec-val">Fond bleu <code>rgba(74,173,204,.14)</code> · texte bleu · mono 11 px</span></div>
+        <div class="spec-row"><span class="spec-key">Ligne de temps présent</span><span class="spec-val">Trait tireté bleu 2 px + point bleu 8 px droite + heure Caveat 17 px bleu · entre le dernier événement passé et le suivant</span></div>
+        <div class="spec-row"><span class="spec-key">Visio</span><span class="spec-val">Lieu Visio = MeetLink cliquable (couleur link, icône caméra)</span></div>
+        <div class="spec-row"><span class="spec-key">CTA</span><span class="spec-val">Lien « Agenda → » vers vue Calendrier</span></div>
+      </div>
+    </div>
+
+    <h3>Trois priorités</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Algorithme</span><span class="spec-val">3 tâches non terminées triées par score : priorité haute = 0, moyenne = 1, basse = 2 ; urgentes (due = aujourd'hui) − 0.5</span></div>
+        <div class="spec-row"><span class="spec-key">Numéro</span><span class="spec-val">Cormorant 30 px gris clair (rgba 0.18)</span></div>
+        <div class="spec-row"><span class="spec-key">Badge urgent</span><span class="spec-val">Pill terracotta <code>#c0533f</code> · icône horloge 11 px · texte « urgent »</span></div>
+        <div class="spec-row"><span class="spec-key">Badge priorité</span><span class="spec-val">Pill couleur priorité (orange haute, bleu moyenne, gris basse) · icône flag 11 px</span></div>
+        <div class="spec-row"><span class="spec-key">Méta</span><span class="spec-val">Estimation (mono) + projet</span></div>
+        <div class="spec-row"><span class="spec-key">CTA</span><span class="spec-val">Lien « Tâches → » vers vue Tâches</span></div>
+      </div>
+    </div>
+
+    <h3>Habitudes du jour (résumé)</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Forme</span><span class="spec-val">InkRing 26 px + nom + streak (jours, flamme orange)</span></div>
+        <div class="spec-row"><span class="spec-key">Faite</span><span class="spec-val">Couleur charbon · ring rempli orange</span></div>
+        <div class="spec-row"><span class="spec-key">Non faite</span><span class="spec-val">Couleur fg-muted · ring vide</span></div>
+        <div class="spec-row"><span class="spec-key">Mode « row »</span><span class="spec-val">En composition Fil les habitudes s'affichent en ligne (flexWrap), sinon colonne</span></div>
+      </div>
+    </div>
+
+    <h3>Charge de la journée</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Barre</span><span class="spec-val">Hauteur 14 px, border-radius 999, segments colorés proportionnels au total d'heures par type</span></div>
+        <div class="spec-row"><span class="spec-key">Légende</span><span class="spec-val">Carré 9 px arrondi + label type + heures mono</span></div>
+        <div class="spec-row"><span class="spec-key">Types / couleurs</span><span class="spec-val">Focus orange · Réunion bleu · Atelier vert · Pause gris chaud · Perso brun</span></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══ 6. CALENDRIER ═══ -->
+  <div class="section" id="s6">
+    <div class="section-number">06</div>
+    <h2 class="section-title">Calendrier / Agenda</h2>
+
+    <h3>En-tête de module</h3>
+    <p>Eyebrow « AGENDA » + titre date longue (ex : Mercredi 10 juin) + contrôles à droite.</p>
+
+    <h3>Contrôles de vue</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Segmented</span><span class="spec-val">Jour · Semaine · Liste — pill arrondi, active = bg-card + shadow-xs</span></div>
+        <div class="spec-row"><span class="spec-key">Toggle Week-end</span><span class="spec-val">Visible uniquement en vue <strong>Semaine</strong>. Pill avec switch inline (30×17 px) + label « Week-end »</span></div>
+        <div class="spec-row"><span class="spec-key">Toggle OFF</span><span class="spec-val">Fond gris <code>rgba(40,32,28,.18)</code>, curseur à gauche (left:2)</span></div>
+        <div class="spec-row"><span class="spec-key">Toggle ON</span><span class="spec-val">Fond orange, curseur à droite (left:15), couleur texte orange-vif, bordure orange teinté</span></div>
+      </div>
+    </div>
+
+    <h3>Vue Jour — Grille horaire</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Densité</span><span class="spec-val"><strong>112 px/heure</strong> — permet la lisibilité des créneaux de 15 min (28 px minimum)</span></div>
+        <div class="spec-key-note" style="font-size:.85rem;color:var(--gris-chaud);margin-left:152px;margin-bottom:8px">La hauteur totale (7h–20h = 13h × 112 = 1456 px) dépasse le viewport → défilement naturel.</div>
+        <div class="spec-row"><span class="spec-key">Plage</span><span class="spec-val">7:00 → 20:00</span></div>
+        <div class="spec-row"><span class="spec-key">Ligne d'heure</span><span class="spec-val">Trait 1 px border · label mono 11.5 px fg-muted positionné à −52 px de l'axe</span></div>
+        <div class="spec-row"><span class="spec-key">Trait « maintenant »</span><span class="spec-val">2 px orange-vif horizontal + point 9 px orange gauche · z-index 5 · n'apparaît que si NOW_H dans la plage</span></div>
+      </div>
+    </div>
+
+    <h3>Bloc événement (DayGrid)</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Position</span><span class="spec-val">Absolu · top = (start − 7) × 112 + 2 px · height = durée × 112 − 4 px · left 6 px, right 8 px</span></div>
+        <div class="spec-row"><span class="spec-key">Fond / bordure</span><span class="spec-val">Fond soft (10–15 % opacité) · bordure gauche 3 px teinte pleine · border-radius 8 px</span></div>
+        <div class="spec-row"><span class="spec-key">Court (< 56 px)</span><span class="spec-val">Padding 3×9 px · titre justifié au centre · nowrap + text-overflow ellipsis · pas de méta-ligne</span></div>
+        <div class="spec-row"><span class="spec-key">Long (≥ 56 px)</span><span class="spec-val">Padding 7×10 px · titre multi-lignes · méta-ligne horaires + lieu</span></div>
+        <div class="spec-row"><span class="spec-key">Taille titre</span><span class="spec-val">14 px (< 70 px) · 16 px (≥ 70 px)</span></div>
+        <div class="spec-row"><span class="spec-key">Types / couleurs</span><span class="spec-val">Focus orange · Réunion bleu · Atelier vert (#7d9a3e) · Pause gris · Perso brun</span></div>
+      </div>
+    </div>
+
+    <h3>Vue Semaine</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Colonnes</span><span class="spec-val">5 (L–V) ou 7 (L–D si toggle Week-end actif) · minmax(150 px, 1fr) / minmax(112 px, 1fr)</span></div>
+        <div class="spec-row"><span class="spec-key">Labels d'heure</span><span class="spec-val">Affichés uniquement sur la première colonne (i === 0) pour éviter les débordements inter-colonnes</span></div>
+        <div class="spec-row"><span class="spec-key">Aujourd'hui</span><span class="spec-val">Chiffre orange-vif · label jour normal</span></div>
+        <div class="spec-row"><span class="spec-key">Week-end</span><span class="spec-val">Label gris-neutre · chiffre gris-chaud · événements affinés (Personal + Break)</span></div>
+        <div class="spec-row"><span class="spec-key">Overflow</span><span class="spec-val">overflowX auto sur la Card si les colonnes ne rentrent pas</span></div>
+      </div>
+    </div>
+
+    <h3>Vue Liste</h3>
+    <p>Composant Agenda du tableau de bord réutilisé dans une Card — même règles de couleur et de lisibilité.</p>
+  </div>
+
+
+  <!-- ═══ 7. TÂCHES ═══ -->
+  <div class="section" id="s7">
+    <div class="section-number">07</div>
+    <h2 class="section-title">Tâches</h2>
+
+    <h3>En-tête de module</h3>
+    <p>Eyebrow TÂCHES · sous-titre « Ce qui compte » · contrôles droite : Segmented (Liste / Tableau) + bouton primaire « Ajouter une tâche ».</p>
+
+    <h3>Vue Tableau — Colonnes Kanban</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Colonnes</span><span class="spec-val">À faire · En cours · En revue · Fait — grid repeat(4, minmax(220 px, 1fr)), gap 14 px</span></div>
+        <div class="spec-row"><span class="spec-key">Fond repos</span><span class="spec-val"><code>rgba(40,32,28,.03)</code> · border 1.5 px transparent (évite le saut au drag)</span></div>
+        <div class="spec-row"><span class="spec-key">DnD : pendant drag</span><span class="spec-val">Toutes les colonnes : border 1.5 px pointillé border-strong · légende mono « Déposez la carte dans une colonne »</span></div>
+        <div class="spec-row"><span class="spec-key">DnD : colonne survolée</span><span class="spec-val">Fond orange <code>rgba(233,114,45,.08)</code> · border orange pointillé · placeholder « Déposer ici » en haut de la liste</span></div>
+        <div class="spec-row"><span class="spec-key">Colonne vide</span><span class="spec-val">Zone tiretée muted 38 px (devient « Déposer ici » pendant drag)</span></div>
+        <div class="spec-row"><span class="spec-key">Header colonne</span><span class="spec-val">Point 8 px couleur statut (vert=Fait, bleu=En cours, gris=autres) + label + compteur mono</span></div>
+      </div>
+    </div>
+
+    <h3>TaskCard</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Fond défaut</span><span class="spec-val">bg-card · border · shadow-xs</span></div>
+        <div class="spec-row"><span class="spec-key">Fond déléguée</span><span class="spec-val">Lin <code>--lin</code> (<code>#ede5d6</code>) · border-dark · pas de shadow</span></div>
+        <div class="spec-row"><span class="spec-key">Fond en drag</span><span class="spec-val">Border orange-vif · shadow-md · opacité 0.45</span></div>
+        <div class="spec-row"><span class="spec-key">Cursor</span><span class="spec-val"><code>grab</code> en vue Tableau · <code>default</code> en vue Liste</span></div>
+        <div class="spec-row"><span class="spec-key">Checkbox</span><span class="spec-val">20×20 px · border-radius 6 px · clic → bascule entre todo et done · rempli orange + icône check quand done</span></div>
+        <div class="spec-row"><span class="spec-key">Titre</span><span class="spec-val">DM Sans 14 px · barré + opacité 55 % si done</span></div>
+        <div class="spec-row"><span class="spec-key">Ligne méta</span><span class="spec-val">Pill priorité + Pill date échéance + Pill projet + estimation mono + chip assigné si délégué</span></div>
+        <div class="spec-row"><span class="spec-key">Pill urgence</span><span class="spec-val">Terracotta <code>#c0533f</code> · icône horloge · affiché si due = dateISO</span></div>
+        <div class="spec-row"><span class="spec-key">Pill date</span><span class="spec-val">« auj. » (rouge) · « demain » · « hier » (rouge) · « 13 juin » etc. Absent si pas de due.</span></div>
+        <div class="spec-row"><span class="spec-key">Chip assigné</span><span class="spec-val">Avatar initial 18 px charbon + nom · visible uniquement si task.assignee défini</span></div>
+        <div class="spec-row"><span class="spec-key">Grip</span><span class="spec-val">Grille 2×3 de points 3 px gris-neutre (actif = orange) · visible en Tableau uniquement</span></div>
+        <div class="spec-row"><span class="spec-key">Chevrons ← →</span><span class="spec-val">Déplacent la carte vers la colonne précédente/suivante · désactivés aux extrêmes</span></div>
+      </div>
+    </div>
+
+    <h3>AssignControl — Délégation</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Bouton</span><span class="spec-val">24×24 px · icône person (non assigné, fg-muted) / initiale charbon sur fond charbon (assigné)</span></div>
+        <div class="spec-row"><span class="spec-key">Popover</span><span class="spec-val">z-index 41 · overlay z-40 cliquable · liste équipe (Léa, Tom, Inès) + séparateur + « Reprendre pour moi » si assigné</span></div>
+        <div class="spec-row"><span class="spec-key">Item équipe</span><span class="spec-val">Avatar 22 px + nom · actif = fond orange teinté + icône check orange</span></div>
+        <div class="spec-row"><span class="spec-key">stopPropagation</span><span class="spec-val">Tous les clics dans le popover stoppent la propagation pour éviter le déclenchement du DnD</span></div>
+      </div>
+    </div>
+
+    <h3>Vue Liste</h3>
+    <p>Même TaskCard sans grip/chevrons · organisée par section statut (card interne, séparateurs).</p>
+  </div>
+
+
+  <!-- ═══ 8. HABITUDES ═══ -->
+  <div class="section" id="s8">
+    <div class="section-number">08</div>
+    <h2 class="section-title">Habitudes</h2>
+
+    <h3>Bouton « Nouvelle habitude »</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Placement</span><span class="spec-val">ModuleHead · droit · bouton primaire orange + icône plus</span></div>
+        <div class="spec-row"><span class="spec-key">Click</span><span class="spec-val">setAdding(true) → apparition du composeur en ligne en tête de Card</span></div>
+      </div>
+    </div>
+
+    <h3>Composeur d'ajout (inline)</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Fond</span><span class="spec-val"><code>rgba(233,114,45,.05)</code> (teinte orange légère) · borderBottom vers liste</span></div>
+        <div class="spec-row"><span class="spec-key">Champs</span><span class="spec-val">Input nom (flex 1, min 180 px) + Input unité (largeur 150 px) · autoFocus sur nom · border r-sm</span></div>
+        <div class="spec-row"><span class="spec-key">InkRing</span><span class="spec-val">Anneau vide 30 px à gauche — prévisualisation de l'état à créer</span></div>
+        <div class="spec-row"><span class="spec-key">Entrée / Escape</span><span class="spec-val">Enter → valide · Escape → annule</span></div>
+        <div class="spec-row"><span class="spec-key">Validation</span><span class="spec-val">Nom.trim() non vide requis · crée {streak:0, week:[0×7], doneToday:false, unit} · prepend à la liste</span></div>
+        <div class="spec-row"><span class="spec-key">Bouton Annuler</span><span class="spec-val">Ghost text, DM Sans 13.5 px fg-muted</span></div>
+      </div>
+    </div>
+
+    <h3>Ligne d'habitude</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">InkRing</span><span class="spec-val">30 px · rempli = ring orange + check · vide = ring gris · clic toggle doneToday + ±1 streak</span></div>
+        <div class="spec-row"><span class="spec-key">Nom</span><span class="spec-val">Cormorant 19 px charbon</span></div>
+        <div class="spec-row"><span class="spec-key">Unité</span><span class="spec-val">DM Sans 12.5 px fg-muted</span></div>
+        <div class="spec-row"><span class="spec-key">Semaine</span><span class="spec-val">7 cases 16×16 px arrondies · remplie orange / vide border · label mono 10 px jour</span></div>
+        <div class="spec-row"><span class="spec-key">Streak</span><span class="spec-val">Icône flamme 18 px orange + chiffre Cormorant 26 px + « SÉRIE » mono 10.5 px uppercase</span></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══ 9. JOURNAL ═══ -->
+  <div class="section" id="s9">
+    <div class="section-number">09</div>
+    <h2 class="section-title">Journal de bord</h2>
+
+    <h3>4 boutons d'ajout (par humeur)</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Légende</span><span class="spec-val">Texte mono 11 px uppercase muted « AJOUTER UNE ENTRÉE » avant la rangée</span></div>
+        <div class="spec-row"><span class="spec-key">Boutons</span><span class="spec-val">4 cercles 34 px, fond couleur humeur, icône plus 16 px blanc · hover translateY(-1px)</span></div>
+        <div class="spec-row"><span class="spec-key">Couleurs</span><span class="spec-val">Orange (#E9722D) · Bleu (#4aadcc) · Vert (#7d9a3e) · Gris chaud (#7a6e65)</span></div>
+        <div class="spec-row"><span class="spec-key">Tooltip</span><span class="spec-val">Nom de l'humeur (Concentré / Curieux / Calme / Fatigué)</span></div>
+        <div class="spec-row"><span class="spec-key">Click</span><span class="spec-val">Prepend entrée brouillon avec humeur, date=dateISO, time=NOW_H formaté, body invite Falbala</span></div>
+      </div>
+    </div>
+
+    <h3>Timeline des entrées</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Date</span><span class="spec-val">Cormorant 24 px charbon (jour) + mono 11 px heure fg-muted</span></div>
+        <div class="spec-row"><span class="spec-key">Pastille humeur</span><span class="spec-val">Point 11 px couleur humeur · fil vertical 2 px border sous chaque entrée</span></div>
+        <div class="spec-row"><span class="spec-key">Titre</span><span class="spec-val">h3 19 px serif charbon + Pill « brouillon » orange si draft:true</span></div>
+        <div class="spec-row"><span class="spec-key">Corps</span><span class="spec-val">DM Sans 14.5 px, line-height 1.65</span></div>
+        <div class="spec-row"><span class="spec-key">Tags</span><span class="spec-val">Pills #tag · fond neutral muted</span></div>
+      </div>
+    </div>
+
+    <h3>Suggestion Falbala (bandeau)</h3>
+    <p>Card en haut de la liste · Mascotte 34 px + texte invite en italique Cormorant 18 px.</p>
+  </div>
+
+
+  <!-- ═══ 10. DOCUMENTS ═══ -->
+  <div class="section" id="s10">
+    <div class="section-number">10</div>
+    <h2 class="section-title">Tas de documents</h2>
+
+    <h3>Panneau charcoal (recherche + outils)</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Fond</span><span class="spec-val">Charbon (<code>--charbon</code>) · border-radius r-lg · padding 14 px · margin-bottom 24 px</span></div>
+        <div class="spec-row"><span class="spec-key">Barre recherche</span><span class="spec-val">Fond <code>rgba(247,237,225,.08)</code> · border border-dark · r-pill · padding 11×16 px</span></div>
+        <div class="spec-row"><span class="spec-key">Icône loupe</span><span class="spec-val">20 px bleu ciel (#84D0E4) — seul usage légal sur fond sombre</span></div>
+        <div class="spec-row"><span class="spec-key">Input</span><span class="spec-val">Classe <code>docs-search</code> · couleur crème · placeholder rgba(247,237,225,.5) · pas de border, fond transparent</span></div>
+        <div class="spec-row"><span class="spec-key">Bouton ✕</span><span class="spec-val">IconBtn 16 px fg-on-dark-muted · visible uniquement si q non vide · efface la query</span></div>
+        <div class="spec-row"><span class="spec-key">Bouton Ajouter un fichier</span><span class="spec-val">Pill dark (rgba creme .08) · icône fileplus 16 px crème · click → input[type=file multiple] caché</span></div>
+        <div class="spec-row"><span class="spec-key">Bouton Ajouter un répertoire</span><span class="spec-val">Même style · icône folder · click → input[type=file webkitdirectory] caché</span></div>
+        <div class="spec-row"><span class="spec-key">Hover boutons</span><span class="spec-val">Fond <code>rgba(247,237,225,.15)</code></span></div>
+        <div class="spec-row"><span class="spec-key">Ajout fichier(s)</span><span class="spec-val">Prepend doc(s) à la liste d'état · type auto-détecté (pdf/image/doc/note) · tags ["ajouté"] · snippet invite indexation</span></div>
+        <div class="spec-row"><span class="spec-key">Ajout répertoire</span><span class="spec-val">Prepend une entrée « folder » avec nom du dossier + n fichiers en snippet</span></div>
+      </div>
+    </div>
+
+    <h3>Moteur de recherche sémantique (RAG simulé)</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Score</span><span class="spec-val">0.27 par terme dans le titre · 0.13 dans body/tags · 0.14 pour tag sémantiquement proche (graph RELATED) · jitter ±0.009</span></div>
+        <div class="spec-row"><span class="spec-key">Seuil</span><span class="spec-val">score > 0.3 · max 6 résultats · triés par score décroissant</span></div>
+        <div class="spec-row"><span class="spec-key">Dépendances</span><span class="spec-val">Recalculé si q, lang ou docs changent</span></div>
+      </div>
+    </div>
+
+    <h3>Carte document</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Icône type</span><span class="spec-val">40×40 px rond, fond rgba 0.05, icône 20 px : pdf=docs, doc/note=journal, image=pin, folder=folder</span></div>
+        <div class="spec-row"><span class="spec-key">Titre</span><span class="spec-val">h3 18 px serif charbon</span></div>
+        <div class="spec-row"><span class="spec-key">Barre pertinence</span><span class="spec-val">56×5 px · remplie orange × score% · visible si résultats · + badge « proche » si tag sémantique</span></div>
+        <div class="spec-row"><span class="spec-key">Snippet</span><span class="spec-val">DM Sans 13.5 px fg-muted, line-height 1.55</span></div>
+        <div class="spec-row"><span class="spec-key">Méta</span><span class="spec-val">TYPE mono uppercase · date ISO · pills #tags</span></div>
+        <div class="spec-row"><span class="spec-key">Hover</span><span class="spec-val">translateY(-2px) + shadow-md (prop hover de Card)</span></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══ 11. ROUTINES ═══ -->
+  <div class="section" id="s11">
+    <div class="section-number">11</div>
+    <h2 class="section-title">Routines</h2>
+
+    <h3>En-tête de module</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Toggle « Garder éveillé »</span><span class="spec-val">Pill switch (même pattern que Week-end) · OFF par défaut · tooltip = sous-titre explicatif</span></div>
+        <div class="spec-row"><span class="spec-key">Toggle ON</span><span class="spec-val">Orange, curseur droite · maintient l'ordinateur actif écran éteint (Wake Lock API à brancher)</span></div>
+        <div class="spec-row"><span class="spec-key">Bouton « Nouvelle routine »</span><span class="spec-val">Bouton primaire orange, à droite du toggle</span></div>
+      </div>
+    </div>
+
+    <h3>Carte routine</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Opacité</span><span class="spec-val">1 si active, 0.72 si en pause</span></div>
+        <div class="spec-row"><span class="spec-key">Titre</span><span class="spec-val">h3 19 px serif charbon · icône routines couleur orange/gris selon état</span></div>
+        <div class="spec-row"><span class="spec-key">Horaire</span><span class="spec-val">Mono 12 px fg-muted · icône horloge 13 px</span></div>
+        <div class="spec-row"><span class="spec-key">Toggle actif</span><span class="spec-val">44×26 px pill · orange si actif · gris rgba 0.16 si pause · curseur 20 px blanc, transition left 260 ms</span></div>
+        <div class="spec-row"><span class="spec-key">Zone prompt</span><span class="spec-val">Fond rgba 0.04 · border-left 3 px bleu ciel · label PROMPT mono uppercase · texte italic Cormorant 13.5 px</span></div>
+        <div class="spec-row"><span class="spec-key">Outils</span><span class="spec-val">Pills ciel profond avec icône sparkle</span></div>
+        <div class="spec-row"><span class="spec-key">Prochaine exécution</span><span class="spec-val">DM Sans 12 px fg-muted + valeur charbon</span></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══ 12. PANNEAU FALBALA ═══ -->
+  <div class="section" id="s12">
+    <div class="section-number">12</div>
+    <h2 class="section-title">Panneau Falbala (copilote)</h2>
+
+    <h3>En-tête agrandi</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Fond</span><span class="spec-val"><code>--bg-alt</code> lin · borderBottom border</span></div>
+        <div class="spec-row"><span class="spec-key">Avatar photo</span><span class="spec-val">74×74 px · <code>border-radius: --r-lg</code> (carré arrondi 22 px) · objectFit cover · objectPosition center 8% · border 1.5 px border · fond lin (fallback) · animation <code>avatarFade</code> au changement</span></div>
+        <div class="spec-row"><span class="spec-key">Pastille statut</span><span class="spec-val">11 px vert #5fa83f · absolute bottom-right + border 2.5 px bg-alt · halo rgba vert</span></div>
+        <div class="spec-row"><span class="spec-key">Nom</span><span class="spec-val">Cormorant 22 px charbon line-height 1</span></div>
+        <div class="spec-row"><span class="spec-key">Sous-titre</span><span class="spec-val">DM Sans 12.5 px fg-muted · « Votre copilote du quotidien »</span></div>
+      </div>
+    </div>
+
+    <h3>Expressions de l'avatar (états réactifs)</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">friendly</span><span class="spec-val">État par défaut · sourire direct</span></div>
+        <div class="spec-row"><span class="spec-key">concentrated</span><span class="spec-val">Dès que l'utilisateur envoie un message (setThinking:true)</span></div>
+        <div class="spec-row"><span class="spec-key">thumbsup</span><span class="spec-val">Dès que la réponse arrive · durée 2 200 ms puis retour à friendly</span></div>
+        <div class="spec-row"><span class="spec-key">Animation</span><span class="spec-val">@keyframes avatarFade : opacity 0→1, scale 0.93→1, 300 ms ease-soft · déclenché par key={avatarMood}</span></div>
+      </div>
+    </div>
+
+    <h3>Contrôles d'en-tête</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Bouton ☼ nouvelle conv.</span><span class="spec-val">28×28 px · r 8 px · fond orange 12% · icône chatplus (bulle+) 16 px orange · hover fond 18%</span></div>
+        <div class="spec-row"><span class="spec-key">Click nouvelle conv.</span><span class="spec-val">Reset msgs à D.chat initial · clear input · setThinking false</span></div>
+        <div class="spec-row"><span class="spec-key">Bouton ◷ historique</span><span class="spec-val">28×28 px · fond bg-card · icône horloge 15 px · tooltip complet · hover gris 5%</span></div>
+        <div class="spec-row"><span class="spec-key">Bouton ‹ réduire</span><span class="spec-val">IconBtn 28×28 px fg-muted · marginLeft auto · onClick onNavigate("__collapse")</span></div>
+      </div>
+    </div>
+
+    <h3>Fil de messages</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Bulle utilisateur</span><span class="spec-val">Max 88% · orange-vif fond · texte blanc · r 16 px (5 px bas-droit) · DM Sans 14 px · line-height 1.55</span></div>
+        <div class="spec-row"><span class="spec-key">Bulle agent</span><span class="spec-val">bg-card · border · r 16 px (5 px bas-gauche) · texte charbon</span></div>
+        <div class="spec-row"><span class="spec-key">Note manuscrite</span><span class="spec-val">Icône check 14 px vert · Caveat 18 px couleur link</span></div>
+        <div class="spec-row"><span class="spec-key">Actions</span><span class="spec-val">Boutons pill bg-card · texte link · border · icône arrowR 13 px · cliquables → navigation</span></div>
+        <div class="spec-row"><span class="spec-key">Typing dots</span><span class="spec-val">3 points 6 px ciel-profond, animation blink 1.3 s décalés · bulle bg-card · texte « Falbala réfléchit… » italic 12 px</span></div>
+        <div class="spec-row"><span class="spec-key">Auto-scroll</span><span class="spec-val">scrollTop = scrollHeight après chaque nouveau message ou activation thinking</span></div>
+      </div>
+    </div>
+
+    <h3>Suggestions</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Affichage</span><span class="spec-val">4 boutons (2 si compact) flexWrap · icône sparkle link + label charbon</span></div>
+        <div class="spec-row"><span class="spec-key">Style</span><span class="spec-val">Fond rgba charbon 0.04 · border · r-pill · hover rgba 0.09</span></div>
+        <div class="spec-row"><span class="spec-key">Click</span><span class="spec-val">send(label) — injecte le texte directement</span></div>
+      </div>
+    </div>
+
+    <h3>Zone de saisie</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Input</span><span class="spec-val">Textarea rows=1, resize none, max-height 120 px · fond bg-card · border · r 16 px · couleur charbon</span></div>
+        <div class="spec-row"><span class="spec-key">Placeholder</span><span class="spec-val">« Demandez, planifiez, déléguez… » · couleur gris-chaud</span></div>
+        <div class="spec-row"><span class="spec-key">Envoi</span><span class="spec-val">Enter (sans Shift) ou clic bouton envoi orange 38 px r-12 · icône send 18 px</span></div>
+        <div class="spec-row"><span class="spec-key">BorderTop</span><span class="spec-val">border solid 1 px · fond bg-alt du panneau</span></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══ 13. RÉGLAGES ═══ -->
+  <div class="section" id="s13">
+    <div class="section-number">13</div>
+    <h2 class="section-title">Réglages</h2>
+
+    <p>Accessible via menu compte → « Réglages » ou NavItem Réglages. Eyebrow « COMPTE » + titre Cormorant « Réglages ».</p>
+
+    <h3>Section Langue de l'outil</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Contrôle</span><span class="spec-val">Segmented Français / English · onChange → onSetLang → setTweak("lang", …) → toute l'UI se relangue</span></div>
+        <div class="spec-row"><span class="spec-key">Portée</span><span class="spec-val">Toute l'interface — navigation, contenus traduits, dates, labels de boutons</span></div>
+      </div>
+    </div>
+
+    <h3>Section Tas de documents (RAG)</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Pill statut</span><span class="spec-val">Vert « Index à jour » affiché en haut à droite de la SettingCard</span></div>
+        <div class="spec-row"><span class="spec-key">Stats</span><span class="spec-val">3 colonnes : n docs (Cormorant 34 px) + n mots indexés + n fragments · séparateur barre</span></div>
+        <div class="spec-row"><span class="spec-key">Barre progression</span><span class="spec-val">8 px · gradient ciel→vert · 100% (index complet) · label « 100% · index à jour » + bouton Réindexer (mono, link)</span></div>
+        <div class="spec-row"><span class="spec-key">Chiffres</span><span class="spec-val">Formatés selon locale (fr-FR = espace comme séparateur de milliers)</span></div>
+      </div>
+    </div>
+
+    <h3>Section Calendriers</h3>
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Calendrier macOS</span><span class="spec-val">Connecté par défaut si plateforme = macOS · badge « Par défaut » + badge vert « Connecté » · bouton « Déconnecter »</span></div>
+        <div class="spec-row"><span class="spec-key">macOS détecté via</span><span class="spec-val"><code>navigator.platform</code> ou userAgent /Mac/i (sans iPhone/iPad)</span></div>
+        <div class="spec-row"><span class="spec-key">macOS NON détecté</span><span class="spec-val">Ligne grisée (opacity 0.55) · texte « Indisponible sur ce système » · bouton masqué</span></div>
+        <div class="spec-row"><span class="spec-key">Google Calendar</span><span class="spec-val">Non connecté par défaut · bouton « Connecter » ghost</span></div>
+        <div class="spec-row"><span class="spec-key">Microsoft Exchange</span><span class="spec-val">Non connecté par défaut · bouton « Connecter » ghost</span></div>
+        <div class="spec-row"><span class="spec-key">Toggle connect/disconnect</span><span class="spec-val">État local (useState) · bascule connected → bouton « Déconnecter » soft</span></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══ 14. À PROPOS ═══ -->
+  <div class="section" id="s14">
+    <div class="section-number">14</div>
+    <h2 class="section-title">À propos</h2>
+
+    <div class="spec-block">
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Fond haut</span><span class="spec-val">Wash sauge centré · Falbala portrait 90 px carré arrondi r-lg · nom Cormorant 30 px · statut 13.5 px muted</span></div>
+        <div class="spec-row"><span class="spec-key">Corps</span><span class="spec-val">Description prose 16 px centrée (manifeste de Falbala) · max 620 px</span></div>
+        <div class="spec-row"><span class="spec-key">Ligne Version</span><span class="spec-val">Mono label uppercase « VERSION » / valeur mono 13 px · borderTop séparateur</span></div>
+        <div class="spec-row"><span class="spec-key">Ligne Auteur</span><span class="spec-val">Mono label + lien lesensdelia.fr · borderTop · target _blank</span></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══ 15. TWEAKS ═══ -->
+  <div class="section" id="s15">
+    <div class="section-number">15</div>
+    <h2 class="section-title">Tweaks / Personnalisation</h2>
+
+    <p>Panel latéral accessible via l'icône Tweaks de la barre d'outils. Persiste en localStorage.</p>
+
+    <div class="spec-block">
+      <div class="spec-block-head"><span class="spec-block-name">Langue &amp; apparence</span></div>
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Langue</span><span class="spec-val">Radio fr / en · bascule tout le contenu i18n</span></div>
+        <div class="spec-row"><span class="spec-key">Accent</span><span class="spec-val">3 swatches couleur : Orange (#E9722D) · Bleu (#3f93b0) · Vert (#7d9a3e) · remplace <code>--orange-vif</code> partout</span></div>
+        <div class="spec-row"><span class="spec-key">Grain papier</span><span class="spec-val">Toggle · affiche/masque le SVG paper-texture.svg en fond de main</span></div>
+      </div>
+    </div>
+
+    <div class="spec-block">
+      <div class="spec-block-head"><span class="spec-block-name">Navigation</span></div>
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Disposition</span><span class="spec-val">Radio Rail (68 px) / Volet (220 px) / Barre haute (62 px haut)</span></div>
+      </div>
+    </div>
+
+    <div class="spec-block">
+      <div class="spec-block-head"><span class="spec-block-name">Tableau de bord</span></div>
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Composition</span><span class="spec-val">Radio Fil (agenda gauche, cards droite) / Cartes (grid auto-fit) / Édito (colonne 720 px)</span></div>
+      </div>
+    </div>
+
+    <div class="spec-block">
+      <div class="spec-block-head"><span class="spec-block-name">Copilote</span></div>
+      <div class="spec-block-body">
+        <div class="spec-row"><span class="spec-key">Volet Falbala visible</span><span class="spec-val">Toggle · ouvre/ferme le panneau droit · synchronisé avec le bouton flottant</span></div>
+      </div>
+    </div>
+
+    <div class="callout"><strong>Persistance :</strong> tous les tweaks sont stockés dans <code>localStorage</code> via <code>useTweaks()</code>. Un rechargement de page restaure l'état complet.</div>
+  </div>
+
+  <hr />
+  <p style="font-family:var(--mono); font-size:.76rem; color:var(--gris-chaud); text-align:center; margin:0">Falbala · Le sens de mes journées · Spécification v1.0 · Juin 2026</p>
+
+</div>
+</body>
+</html>

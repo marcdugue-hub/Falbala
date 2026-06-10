@@ -1,0 +1,266 @@
+/* ============================================================
+   Le Sens de l'IA — Colors & Type
+   Source: charte-graphique-le-sens-de-lia.md (Avril 2025)
+   ============================================================ */
+
+/* ---------- Webfonts (Google Fonts) ---------------------------
+   NOTE: The charte references "Cormorant Garant" — this is most
+   likely a typo for "Cormorant Garamond" (the actual Google Font).
+   Flagged for confirmation by the user.
+---------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@300;400;500&family=Caveat:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ---------- Palette ---------- */
+  --charbon:      #28201c;  /* Fond principal · Titres                 */
+  --orange-vif:   #E9722D;  /* Accent principal · "I" du logo          */
+  --bleu-ciel:    #84D0E4;  /* Sur fond sombre uniquement · "A" du logo*/
+  --ciel-profond: #4aadcc;  /* Ciel accessible · liens / icônes        */
+  --creme:        #f7ede1;  /* Texte sur sombre                        */
+  --lin:          #ede5d6;  /* Fond secondaire · UI                    */
+  --gris-neutre:  #ABB1B1;  /* Illustrations uniquement                */
+  --gris-chaud:   #7a6e65;  /* Textes discrets, métadonnées            */
+
+  /* Halo / wash colors — used as ambient background blobs behind
+     the mascotte, sections, portraits. Watercolor treatment, not flat. */
+  --sauge:        #CDD0AB;  /* Vert sauge, halo des logos ronds        */
+  --sauge-clair:  #DFE2C5;  /* Lavis plus dilué                        */
+  --wash-ciel:    #B6E1ED;  /* Aquarelle bleu ciel (cf. AuTravail)     */
+
+  /* ---------- Semantic — Surfaces ---------- */
+  --bg:            var(--creme);     /* default page bg                */
+  --bg-alt:        var(--lin);       /* alternating section bg         */
+  --bg-dark:       var(--charbon);   /* dark sections, headers, nav    */
+  --bg-card:       #ffffff;
+  --border:        rgba(40, 32, 28, 0.12);
+  --border-strong: rgba(40, 32, 28, 0.32);
+  --border-dark:   rgba(247, 237, 225, 0.16);
+
+  /* ---------- Semantic — Foreground ---------- */
+  --fg:            var(--charbon);     /* primary text on light        */
+  --fg-muted:      var(--gris-chaud);  /* meta, captions, legends      */
+  --fg-on-dark:    var(--creme);       /* primary text on charbon      */
+  --fg-on-dark-muted: rgba(247, 237, 225, 0.66);
+  --link:          var(--ciel-profond);
+  --link-on-dark:  var(--bleu-ciel);   /* large titles only (≥ 36px)   */
+  --accent:        var(--orange-vif);
+
+  /* ---------- Type families ---------- */
+  --serif-display: 'Cormorant Garamond', 'Cormorant Garant', Garamond, 'EB Garamond', Georgia, serif;
+  --sans:          'DM Sans', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --mono:          'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --hand:          'Caveat', 'Bradley Hand', cursive;       /* facilitation only */
+
+  /* ---------- Type scale (rem-based) ---------- */
+  --fs-display:    clamp(3.5rem, 7vw, 6rem);     /* hero display       */
+  --fs-h1:         clamp(2.5rem, 4.5vw, 4rem);
+  --fs-h2:         clamp(1.875rem, 3vw, 2.75rem);
+  --fs-h3:         1.625rem;   /* 26px */
+  --fs-h4:         1.25rem;    /* 20px — min serif size per charte     */
+  --fs-lead:       1.1875rem;  /* 19px intro paragraphs                */
+  --fs-body:       1rem;       /* 16px                                 */
+  --fs-small:      0.875rem;   /* 14px                                 */
+  --fs-micro:      0.8125rem;  /* 13px — min DM Sans per charte        */
+
+  /* ---------- Line-height ---------- */
+  --lh-tight:      1.1;     /* large display serif                     */
+  --lh-snug:       1.25;
+  --lh-body:       1.7;     /* charte recommends 1.65–1.8 for DM Sans  */
+  --lh-loose:      1.8;
+
+  /* ---------- Weight ---------- */
+  --fw-light:      300;
+  --fw-regular:    400;
+  --fw-medium:     500;
+  --fw-bold:       700;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-5:  20px;
+  --sp-6:  24px;
+  --sp-7:  32px;
+  --sp-8:  40px;
+  --sp-9:  56px;
+  --sp-10: 80px;
+  --sp-11: 120px;
+
+  /* ---------- Radii ---------- */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  /* ---------- Shadows (warm-tinted, never cool/blue) ---------- */
+  --shadow-xs: 0 1px 2px rgba(40, 32, 28, 0.06);
+  --shadow-sm: 0 2px 6px rgba(40, 32, 28, 0.08);
+  --shadow-md: 0 8px 24px rgba(40, 32, 28, 0.10);
+  --shadow-lg: 0 18px 48px rgba(40, 32, 28, 0.14);
+  --shadow-paper: 0 1px 0 rgba(40,32,28,.05), 0 12px 28px -10px rgba(40,32,28,.18);
+
+  /* ---------- Motion ---------- */
+  --ease-soft: cubic-bezier(.22,.61,.36,1);
+  --ease-ink:  cubic-bezier(.4,0,.2,1);
+  --dur-fast:  140ms;
+  --dur-med:   260ms;
+  --dur-slow:  520ms;
+}
+
+/* ============================================================
+   Base elements — semantic mapping
+   ============================================================ */
+
+html { color: var(--fg); background: var(--bg); }
+
+body {
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Headings — Cormorant Garamond, light weight, tight leading */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--serif-display);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.005em;
+  color: var(--charbon);
+  text-wrap: balance;
+  margin: 0 0 var(--sp-5);
+}
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); font-weight: var(--fw-regular); }
+h4 { font-size: var(--fs-h4); font-weight: var(--fw-regular); }
+
+.display {
+  font-family: var(--serif-display);
+  font-weight: var(--fw-light);
+  font-size: var(--fs-display);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+/* Italic serif — used for emphasis in titles ("le sens") */
+.italic-serif {
+  font-family: var(--serif-display);
+  font-style: italic;
+  font-weight: var(--fw-light);
+}
+
+p { margin: 0 0 var(--sp-5); max-width: 65ch; text-wrap: pretty; }
+
+.lead { font-size: var(--fs-lead); line-height: 1.55; color: var(--fg); }
+
+small, .small { font-size: var(--fs-small); }
+.micro { font-size: var(--fs-micro); color: var(--fg-muted); }
+
+/* Eyebrow / kicker — uppercase DM Mono */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--gris-chaud);
+}
+
+/* Hand-drawn annotation — Caveat. Facilitation only. Always horizontal. */
+.annotation {
+  font-family: var(--hand);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--orange-vif);
+  display: inline-block;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(74,173,204,.4);
+  transition: color var(--dur-fast) var(--ease-soft),
+              text-decoration-color var(--dur-fast) var(--ease-soft);
+}
+a:hover { color: var(--charbon); text-decoration-color: var(--charbon); }
+
+code, kbd, pre, .mono {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+code {
+  background: var(--lin);
+  padding: 0.12em 0.4em;
+  border-radius: var(--r-xs);
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background: var(--border);
+  margin: var(--sp-8) 0;
+}
+
+/* On-dark overrides */
+.on-dark {
+  background: var(--charbon);
+  color: var(--fg-on-dark);
+}
+.on-dark h1, .on-dark h2, .on-dark h3, .on-dark h4 { color: var(--creme); }
+.on-dark a { color: var(--bleu-ciel); text-decoration-color: rgba(132,208,228,.5); }
+.on-dark .eyebrow { color: rgba(247,237,225,.65); }
+
+/* Selection */
+::selection { background: var(--orange-vif); color: var(--creme); }
+
+/* IA brand mark — orange "I", sky "A". Always use together. */
+.ia-mark { font-family: var(--serif-display); font-weight: var(--fw-light); }
+.ia-mark .i { color: var(--orange-vif); }
+.ia-mark .a { color: var(--bleu-ciel); }
+.on-light .ia-mark .a { color: var(--ciel-profond); } /* fallback for body sizes on light bg */
+
+/* ============================================================
+   Watercolor wash — signature background motif
+   ============================================================
+   The brand's illustrations sit on freeform watercolor blobs
+   (cf. illu-au-travail.png, illu-cooky.png). Use these utilities
+   to recreate that effect behind any element.
+*/
+.wash {
+  position: relative;
+  isolation: isolate;
+}
+.wash::before {
+  content: "";
+  position: absolute;
+  inset: -8% -6%;
+  z-index: -1;
+  background: var(--wash-color, var(--wash-ciel));
+  /* organic blob shape — rough watercolor edge */
+  border-radius: 62% 38% 56% 44% / 48% 62% 38% 52%;
+  filter: blur(1px);
+  opacity: var(--wash-opacity, .55);
+  transform: rotate(var(--wash-rotate, -2deg));
+}
+.wash--sauge { --wash-color: var(--sauge); --wash-opacity: .65; }
+.wash--ciel  { --wash-color: var(--wash-ciel); --wash-opacity: .55; }
+
+/* Round halo — matches the logo-rond / portraits */
+.halo-round {
+  background: radial-gradient(circle at 50% 50%,
+    var(--sauge-clair) 0%,
+    var(--sauge) 70%,
+    rgba(205, 208, 171, 0) 100%);
+  border-radius: 50%;
+}
+
