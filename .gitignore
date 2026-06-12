@@ -1,0 +1,92 @@
+# ────────────────────────────────────────────────
+# Secrets — NEVER commit real .env files
+# ────────────────────────────────────────────────
+# Agent secrets (LLM API keys): agent/.env
+# App secrets (calendar OAuth, etc.): app/.env
+.env
+.env.local
+.env.*.local
+
+# ────────────────────────────────────────────────
+# macOS
+# ────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# ────────────────────────────────────────────────
+# Python (backend + agent)
+# ────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+env/
+pip-wheel-metadata/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# PyInstaller bundle (Tauri sidecar)
+*.spec
+dist-sidecar/
+
+# ────────────────────────────────────────────────
+# Node / Next.js (frontend)
+# ────────────────────────────────────────────────
+node_modules/
+.next/
+out/
+.nuxt/
+.cache/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.tsbuildinfo
+.turbo/
+
+# ────────────────────────────────────────────────
+# Rust / Tauri
+# ────────────────────────────────────────────────
+src-tauri/target/
+src-tauri/WixTools/
+*.pdb
+
+# ────────────────────────────────────────────────
+# SQLite databases
+# ────────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+
+# ────────────────────────────────────────────────
+# Editor / IDE
+# ────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ────────────────────────────────────────────────
+# Misc
+# ────────────────────────────────────────────────
+*.bak
+*.tmp
